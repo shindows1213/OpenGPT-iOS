@@ -1,0 +1,64 @@
+name: Build OpenGPT IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build unsigned IPA for TrollStore
+    runs-on: macos-15
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Select Xcode 16.4 (legacy iOS deployment target)
+        shell: bash
+        run: |
+          if [ -d "/Applications/Xcode_16.4.app/Contents/Developer" ]; then
+            sudo xcode-select -s "/Applications/Xcode_16.4.app/Contents/Developer"
+          fi
+          xcodebuild -version
+          xcodebuild -showsdks
+
+      - name: Build arm64 app without Apple signing
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -project OpenGPT.xcodeproj \
+            -scheme OpenGPT \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            ARCHS=arm64 \
+            ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            clean build
+
+      - name: Package IPA
+        shell: bash
+        run: |
+          set -euo pipefail
+          APP="build/Build/Products/Release-iphoneos/OpenGPT.app"
+          test -d "$APP"
+          rm -rf ipa-staging OpenGPT-unsigned.ipa
+          mkdir -p ipa-staging/Payload
+          ditto "$APP" ipa-staging/Payload/OpenGPT.app
+          # IPA must have Payload/OpenGPT.app at the archive root.
+          (cd ipa-staging && /usr/bin/zip -qry ../OpenGPT-unsigned.ipa Payload)
+          unzip -l OpenGPT-unsigned.ipa
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: OpenGPT-unsigned-IPA
+          path: OpenGPT-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 14

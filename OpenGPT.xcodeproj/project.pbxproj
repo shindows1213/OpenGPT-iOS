@@ -1,0 +1,56 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		100000000000000000000001 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300000000000000000000001 /* AppDelegate.swift */; };
+		100000000000000000000002 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300000000000000000000002 /* Models.swift */; };
+		100000000000000000000003 /* DataStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300000000000000000000003 /* DataStore.swift */; };
+		100000000000000000000004 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300000000000000000000004 /* KeychainStore.swift */; };
+		100000000000000000000005 /* OpenAIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300000000000000000000005 /* OpenAIClient.swift */; };
+		100000000000000000000006 /* ChatViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300000000000000000000006 /* ChatViewController.swift */; };
+		100000000000000000000007 /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300000000000000000000007 /* SettingsViewController.swift */; };
+		200000000000000000000001 /* OpenGPT.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OpenGPT.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		300000000000000000000001 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		300000000000000000000002 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		300000000000000000000003 /* DataStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataStore.swift; sourceTree = "<group>"; };
+		300000000000000000000004 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
+		300000000000000000000005 /* OpenAIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenAIClient.swift; sourceTree = "<group>"; };
+		300000000000000000000006 /* ChatViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatViewController.swift; sourceTree = "<group>"; };
+		300000000000000000000007 /* SettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewController.swift; sourceTree = "<group>"; };
+		300000000000000000000008 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		400000000000000000000001 /* OpenGPT */ = {isa = PBXGroup; children = (
+			300000000000000000000001 /* AppDelegate.swift */,
+			300000000000000000000002 /* Models.swift */,
+			300000000000000000000003 /* DataStore.swift */,
+			300000000000000000000004 /* KeychainStore.swift */,
+			300000000000000000000005 /* OpenAIClient.swift */,
+			300000000000000000000006 /* ChatViewController.swift */,
+			300000000000000000000007 /* SettingsViewController.swift */,
+			300000000000000000000008 /* Info.plist */,
+		); path = OpenGPT; sourceTree = "<group>"; };
+		400000000000000000000002 = {isa = PBXGroup; children = (400000000000000000000001 /* OpenGPT */, 400000000000000000000003 /* Products */,); sourceTree = "<group>"; };
+		400000000000000000000003 /* Products */ = {isa = PBXGroup; children = (200000000000000000000001 /* OpenGPT.app */,); name = Products; sourceTree = "<group>"; };
+		500000000000000000000001 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
+			100000000000000000000001 /* AppDelegate.swift in Sources */,
+			100000000000000000000002 /* Models.swift in Sources */,
+			100000000000000000000003 /* DataStore.swift in Sources */,
+			100000000000000000000004 /* KeychainStore.swift in Sources */,
+			100000000000000000000005 /* OpenAIClient.swift in Sources */,
+			100000000000000000000006 /* ChatViewController.swift in Sources */,
+			100000000000000000000007 /* SettingsViewController.swift in Sources */,
+		); runOnlyForDeploymentPostprocessing = 0; };
+		500000000000000000000002 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		500000000000000000000003 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		600000000000000000000001 /* OpenGPT */ = {isa = PBXNativeTarget; buildConfigurationList = 800000000000000000000002 /* Target configuration list */; buildPhases = (500000000000000000000001 /* Sources */, 500000000000000000000002 /* Frameworks */, 500000000000000000000003 /* Resources */,); buildRules = (); dependencies = (); name = OpenGPT; productName = OpenGPT; productReference = 200000000000000000000001 /* OpenGPT.app */; productType = "com.apple.product-type.application"; };
+		600000000000000000000002 /* Project object */ = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 1530; TargetAttributes = {600000000000000000000001 = {CreatedOnToolsVersion = 15.3; }; }; }; buildConfigurationList = 800000000000000000000001 /* Project configuration list */; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base, ru,); mainGroup = 400000000000000000000002; productRefGroup = 400000000000000000000003; projectDirPath = ""; projectRoot = ""; targets = (600000000000000000000001 /* OpenGPT */,); };
+		700000000000000000000001 /* Project Debug */ = {isa = XCBuildConfiguration; buildSettings = {IPHONEOS_DEPLOYMENT_TARGET = 12.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0;}; name = Debug; };
+		700000000000000000000002 /* Project Release */ = {isa = XCBuildConfiguration; buildSettings = {IPHONEOS_DEPLOYMENT_TARGET = 12.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0;}; name = Release; };
+		700000000000000000000003 /* Target Debug */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = OpenGPT/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 12.0; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; PRODUCT_BUNDLE_IDENTIFIER = app.opengpt.mobile; PRODUCT_NAME = OpenGPT; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";}; name = Debug; };
+		700000000000000000000004 /* Target Release */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = OpenGPT/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 12.0; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; PRODUCT_BUNDLE_IDENTIFIER = app.opengpt.mobile; PRODUCT_NAME = OpenGPT; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";}; name = Release; };
+		800000000000000000000001 /* Project configuration list */ = {isa = XCConfigurationList; buildConfigurations = (700000000000000000000001 /* Project Debug */, 700000000000000000000002 /* Project Release */,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		800000000000000000000002 /* Target configuration list */ = {isa = XCConfigurationList; buildConfigurations = (700000000000000000000003 /* Target Debug */, 700000000000000000000004 /* Target Release */,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+	};
+	rootObject = 600000000000000000000002 /* Project object */;
+}
