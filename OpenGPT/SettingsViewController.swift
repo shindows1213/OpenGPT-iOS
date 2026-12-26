@@ -34,6 +34,19 @@ final class SettingsViewController: UIViewController {
             stack.bottomAnchor.constraint(equalTo: scroll.bottomAnchor, constant: -28)
         ])
 
+        let palette = ThemeManager.shared.palette
+
+        let themeTitle = makeLabel("Оформление", size: 17, weight: .semibold, color: palette.primaryText)
+        stack.addArrangedSubview(themeTitle)
+
+        let themeHint = makeLabel("Выбери внешний вид OpenGPT", size: 12, weight: .regular, color: palette.secondaryText)
+        stack.addArrangedSubview(themeHint)
+
+        let themeSelector = UISegmentedControl(items: ["Тёмная", "Светлая", "Aero", "Glass"])
+        themeSelector.selectedSegmentIndex = AppTheme.allCases.firstIndex(of: ThemeManager.shared.currentTheme) ?? 0
+        themeSelector.addTarget(self, action: #selector(themeChanged(_:)), for: .valueChanged)
+        stack.addArrangedSubview(themeSelector)
+
         let apiTitle = makeLabel("OpenAI API-ключ", size: 15, weight: .semibold, color: UIColor(hex: 0xE8ECF4))
         stack.addArrangedSubview(apiTitle)
 
@@ -93,6 +106,12 @@ final class SettingsViewController: UIViewController {
         let privacy = makeLabel("Ключ сохраняется в системном iOS Keychain. Сообщения и история хранятся локально на устройстве. Запросы отправляются напрямую в официальный OpenAI API.", size: 12, weight: .regular, color: UIColor(hex: 0x858F9F))
         privacy.numberOfLines = 0
         stack.addArrangedSubview(privacy)
+    }
+
+    @objc private func themeChanged(_ sender: UISegmentedControl) {
+        guard AppTheme.allCases.indices.contains(sender.selectedSegmentIndex) else { return }
+        ThemeManager.shared.setTheme(AppTheme.allCases[sender.selectedSegmentIndex])
+        ThemeManager.shared.apply(to: view.window)
     }
 
     @objc private func saveSettings() {

@@ -4,6 +4,7 @@
 	classes = {};
 	objectVersion = 56;
 	objects = {
+		100000000000000000000009 /* ThemeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300000000000000000000010 /* ThemeManager.swift */; };
 		100000000000000000000001 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300000000000000000000001 /* AppDelegate.swift */; };
 		100000000000000000000002 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300000000000000000000002 /* Models.swift */; };
 		100000000000000000000003 /* DataStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300000000000000000000003 /* DataStore.swift */; };
@@ -13,6 +14,7 @@
 		100000000000000000000007 /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300000000000000000000007 /* SettingsViewController.swift */; };
 		100000000000000000000008 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 300000000000000000000009 /* Assets.xcassets */; };
 		200000000000000000000001 /* OpenGPT.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OpenGPT.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		300000000000000000000010 /* ThemeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeManager.swift; sourceTree = "<group>"; };
 		300000000000000000000001 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		300000000000000000000002 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		300000000000000000000003 /* DataStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataStore.swift; sourceTree = "<group>"; };
@@ -23,6 +25,7 @@
 		300000000000000000000008 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		300000000000000000000009 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		400000000000000000000001 /* OpenGPT */ = {isa = PBXGroup; children = (
+			300000000000000000000010 /* ThemeManager.swift */,
 			300000000000000000000001 /* AppDelegate.swift */,
 			300000000000000000000002 /* Models.swift */,
 			300000000000000000000003 /* DataStore.swift */,
@@ -36,6 +39,7 @@
 		400000000000000000000002 = {isa = PBXGroup; children = (400000000000000000000001 /* OpenGPT */, 400000000000000000000003 /* Products */,); sourceTree = "<group>"; };
 		400000000000000000000003 /* Products */ = {isa = PBXGroup; children = (200000000000000000000001 /* OpenGPT.app */,); name = Products; sourceTree = "<group>"; };
 		500000000000000000000001 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
+			100000000000000000000009 /* ThemeManager.swift in Sources */,
 			100000000000000000000001 /* AppDelegate.swift in Sources */,
 			100000000000000000000002 /* Models.swift in Sources */,
 			100000000000000000000003 /* DataStore.swift in Sources */,
