@@ -3,6 +3,8 @@ import UIKit
 final class ChatViewController: UIViewController, UITableViewDataSource, UITableViewDelegate, UIImagePickerControllerDelegate, UINavigationControllerDelegate, UITextViewDelegate {
     private let tableView = UITableView(frame: .zero, style: .plain)
     private let composer = UIView()
+    private let composerBlurView = UIVisualEffectView(effect: nil)
+    private let composerTopBorder = UIView()
     private let photoButton = UIButton(type: .system)
     private let sendButton = UIButton(type: .system)
     private let inputViewText = UITextView()
@@ -23,6 +25,13 @@ final class ChatViewController: UIViewController, UITableViewDataSource, UITable
         configureTable()
         configureComposer()
         configureKeyboardObservers()
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(themeDidChange(_:)),
+            name: ThemeManager.didChangeNotification,
+            object: nil
+        )
+        applyTheme()
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -37,16 +46,66 @@ final class ChatViewController: UIViewController, UITableViewDataSource, UITable
     }
 
     private func configureAppearance() {
-        view.backgroundColor = UIColor(hex: 0x101216)
-        navigationController?.view.backgroundColor = UIColor(hex: 0x101216)
-        navigationController?.navigationBar.barTintColor = UIColor(hex: 0x101216)
-        navigationController?.navigationBar.tintColor = UIColor(hex: 0xD8DEEA)
-        navigationController?.navigationBar.isTranslucent = false
-        navigationController?.navigationBar.titleTextAttributes = [
-            .foregroundColor: UIColor(hex: 0xF3F5FA),
-            .font: UIFont.systemFont(ofSize: 17, weight: .semibold)
-        ]
         title = "OpenGPT"
+    }
+
+    @objc private func themeDidChange(_ notification: Notification) {
+        applyTheme()
+    }
+
+    private func applyTheme() {
+        let palette = ThemeManager.shared.palette
+        let isGlass = ThemeManager.shared.currentTheme == .liquidGlass
+
+        view.backgroundColor = palette.background
+        navigationController?.view.backgroundColor = palette.background
+        tableView.backgroundColor = palette.background
+        emptyLabel.textColor = palette.secondaryText
+
+        composer.backgroundColor = isGlass
+            ? palette.secondaryBackground.withAlphaComponent(0.82)
+            : palette.secondaryBackground
+        composerTopBorder.backgroundColor = palette.separator
+        composerBlurView.effect = isGlass ? UIBlurEffect(style: palette.blurStyle) : nil
+
+        photoButton.setTitleColor(palette.secondaryText, for: .normal)
+        inputViewText.backgroundColor = palette.inputBackground
+        inputViewText.tintColor = palette.accent
+        inputViewText.textColor = inputViewText.text == "Написать сообщение…"
+            ? palette.placeholder
+            : palette.primaryText
+        sendButton.backgroundColor = palette.accent
+
+        if let navigationBar = navigationController?.navigationBar {
+            navigationBar.tintColor = palette.accent
+            navigationBar.barTintColor = palette.secondaryBackground
+            navigationBar.titleTextAttributes = [
+                .foregroundColor: palette.primaryText,
+                .font: UIFont.systemFont(ofSize: 17, weight: .semibold)
+            ]
+
+            if #available(iOS 13.0, *) {
+                let appearance = UINavigationBarAppearance()
+                if isGlass {
+                    appearance.configureWithTransparentBackground()
+                    appearance.backgroundColor = palette.secondaryBackground.withAlphaComponent(0.84)
+                } else {
+                    appearance.configureWithOpaqueBackground()
+                    appearance.backgroundColor = palette.secondaryBackground
+                }
+                appearance.shadowColor = palette.separator
+                appearance.titleTextAttributes = [
+                    .foregroundColor: palette.primaryText,
+                    .font: UIFont.systemFont(ofSize: 17, weight: .semibold)
+                ]
+                navigationBar.standardAppearance = appearance
+                navigationBar.scrollEdgeAppearance = appearance
+                navigationBar.compactAppearance = appearance
+            }
+            navigationBar.isTranslucent = isGlass
+        }
+
+        tableView.reloadData()
     }
 
     private func configureNavigation() {
@@ -100,15 +159,23 @@ final class ChatViewController: UIViewController, UITableViewDataSource, UITable
             tableView.bottomAnchor.constraint(equalTo: composer.topAnchor)
         ])
 
-        let topBorder = UIView()
-        topBorder.translatesAutoresizingMaskIntoConstraints = false
-        topBorder.backgroundColor = UIColor(hex: 0x292E38)
-        composer.addSubview(topBorder)
+        composerBlurView.translatesAutoresizingMaskIntoConstraints = false
+        composer.insertSubview(composerBlurView, at: 0)
         NSLayoutConstraint.activate([
-            topBorder.topAnchor.constraint(equalTo: composer.topAnchor),
-            topBorder.leadingAnchor.constraint(equalTo: composer.leadingAnchor),
-            topBorder.trailingAnchor.constraint(equalTo: composer.trailingAnchor),
-            topBorder.heightAnchor.constraint(equalToConstant: 1)
+            composerBlurView.topAnchor.constraint(equalTo: composer.topAnchor),
+            composerBlurView.leadingAnchor.constraint(equalTo: composer.leadingAnchor),
+            composerBlurView.trailingAnchor.constraint(equalTo: composer.trailingAnchor),
+            composerBlurView.bottomAnchor.constraint(equalTo: composer.bottomAnchor)
+        ])
+
+        composerTopBorder.translatesAutoresizingMaskIntoConstraints = false
+        composerTopBorder.backgroundColor = UIColor(hex: 0x292E38)
+        composer.addSubview(composerTopBorder)
+        NSLayoutConstraint.activate([
+            composerTopBorder.topAnchor.constraint(equalTo: composer.topAnchor),
+            composerTopBorder.leadingAnchor.constraint(equalTo: composer.leadingAnchor),
+            composerTopBorder.trailingAnchor.constraint(equalTo: composer.trailingAnchor),
+            composerTopBorder.heightAnchor.constraint(equalToConstant: 1)
         ])
 
         photoButton.translatesAutoresizingMaskIntoConstraints = false
@@ -250,14 +317,14 @@ final class ChatViewController: UIViewController, UITableViewDataSource, UITable
     func textViewDidBeginEditing(_ textView: UITextView) {
         if textView.text == "Написать сообщение…" {
             textView.text = ""
-            textView.textColor = UIColor(hex: 0xF2F4F8)
+            textView.textColor = ThemeManager.shared.palette.primaryText
         }
     }
 
     func textViewDidEndEditing(_ textView: UITextView) {
         if textView.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             textView.text = "Написать сообщение…"
-            textView.textColor = UIColor(hex: 0x7E8797)
+            textView.textColor = ThemeManager.shared.palette.placeholder
         }
     }
 
@@ -283,7 +350,7 @@ final class ChatViewController: UIViewController, UITableViewDataSource, UITable
         attachmentView.isHidden = true
         attachmentWidthConstraint.constant = 0
         inputViewText.text = "Написать сообщение…"
-        inputViewText.textColor = UIColor(hex: 0x7E8797)
+        inputViewText.textColor = ThemeManager.shared.palette.placeholder
         inputViewText.resignFirstResponder()
         refreshEmptyState()
         tableView.reloadData()
@@ -352,8 +419,8 @@ final class MessageCell: UITableViewCell {
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         selectionStyle = .none
-        backgroundColor = UIColor(hex: 0x101216)
-        contentView.backgroundColor = UIColor(hex: 0x101216)
+        backgroundColor = ThemeManager.shared.palette.background
+        contentView.backgroundColor = ThemeManager.shared.palette.background
 
         bubble.translatesAutoresizingMaskIntoConstraints = false
         bubble.layer.cornerRadius = 17
@@ -376,7 +443,7 @@ final class MessageCell: UITableViewCell {
         messageLabel.translatesAutoresizingMaskIntoConstraints = false
         messageLabel.font = UIFont.systemFont(ofSize: 16)
         messageLabel.numberOfLines = 0
-        messageLabel.textColor = UIColor(hex: 0xF0F2F7)
+        messageLabel.textColor = ThemeManager.shared.palette.primaryText
         stack.addArrangedSubview(messageLabel)
 
         NSLayoutConstraint.activate([
@@ -407,9 +474,12 @@ final class MessageCell: UITableViewCell {
 
     func configure(message: ChatMessage) {
         let isUser = message.role == "user"
-        bubble.backgroundColor = isUser ? UIColor(hex: 0x334B79) : UIColor(hex: 0x232831)
+        let palette = ThemeManager.shared.palette
+        bubble.backgroundColor = isUser ? palette.userBubble : palette.assistantBubble
         messageLabel.text = message.text.isEmpty && message.imageFileName != nil ? "Изображение" : message.text
-        messageLabel.textColor = UIColor(hex: 0xF0F2F7)
+        messageLabel.textColor = palette.primaryText
+        backgroundColor = palette.background
+        contentView.backgroundColor = palette.background
         leadingAlignment?.isActive = !isUser
         trailingAlignment?.isActive = isUser
 
